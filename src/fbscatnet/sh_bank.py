@@ -23,9 +23,9 @@ class SolidHarmonicsWaveletBank(WaveletBank):
         super().__init__(size, verbose)
 
     def _indices(self) -> Iterator[tuple[int, int]]:
-        yield (0, 0)  # kow pass filter
+        yield (0, 0)  # Low pass filter
         for j in self._j_values[1:]:
-            for l in self._l_values:
+            for l in self._l_values[1:]:
                 yield (int(j), int(l))
 
     def _generate(self, index: tuple[int, int]) -> np.ndarray:
