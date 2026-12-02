@@ -2,11 +2,8 @@
 
 ## [Released]
 
-## [1.4.1] - 2026-11-22
-### Added
-- General cleanup of WaveletBank class structure
-- Extra value checks for certain parameters
-- Refined test suite
+## [1.4.2] - 2026-12-02
 
 ### Fixed
-- Indexing issues in scatnet.py
+- Indexing issues for angular order in sh_bank.py
+- Boolean inverted to see tqdm progress bar
