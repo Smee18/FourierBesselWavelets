@@ -359,7 +359,7 @@ class ScatNet:
                 batches,
                 desc=f"Generating Embeddings on {self.backend.upper()}",
                 unit="batch",
-                disable=self.verbose,
+                disable= not self.verbose,
             ):
                 results.append(_process_batch(batch))
 
@@ -390,7 +390,7 @@ class ScatNet:
                 total=len(batches),
                 desc="Generating Embeddings (Multiprocessing)",
                 unit="batch",
-                disable=self.verbose,
+                disable= not self.verbose,
             ) as pbar:
                 job_results = Parallel(n_jobs=n_jobs, return_as="generator")(
                     delayed(_process_batch)(b) for b in batches
@@ -406,7 +406,7 @@ class ScatNet:
                 Parallel(n_jobs=n_jobs)(delayed(_process_batch)(b) for b in batches),
                 desc="Generating Embeddings (Multiprocessing)",
                 unit="batch",
-                disable=self.verbose,
+                disable= not self.verbose,
             ):
                 results.append(res)
 
